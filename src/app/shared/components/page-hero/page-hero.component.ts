@@ -2,6 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 
 import { BreadcrumbComponent } from '@app/components/breadcrumb/breadcrumb.component';
+import { AssetService } from '@core/services/asset.service';
+import { AssetsPayload } from '@core/models/asset.models';
+import { appendMediaCacheBuster } from '@core/utils/media-url.utils';
 
 @Component({
   selector: 'app-page-hero',
@@ -17,6 +20,9 @@ export class PageHeroComponent implements OnInit, OnChanges {
   /** Optional background image (e.g. class image) */
   @Input() backgroundImage?: string;
 
+  /** Optional homepage asset key that can be refreshed once after an image error. */
+  @Input() refreshAssetKey?: keyof AssetsPayload;
+
   /** Fallback if no image passed */
   readonly fallbackImage = 'assets/img/placeholder.jpg';
 
@@ -24,6 +30,9 @@ export class PageHeroComponent implements OnInit, OnChanges {
   scrolled = false;
   private cacheNonce = '';
   private resolvedHeroImage = this.fallbackImage;
+  private refreshAttempted = false;
+
+  constructor(private assetService: AssetService) {}
 
   get heroImage(): string {
     return this.resolvedHeroImage;
@@ -35,7 +44,27 @@ export class PageHeroComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(_changes: SimpleChanges): void {
+    if (_changes['backgroundImage'] || _changes['refreshAssetKey']) {
+      this.refreshAttempted = false;
+    }
     this.refreshHeroImage();
+  }
+
+  onImageError(): void {
+    if (this.resolvedHeroImage === this.fallbackImage) {
+      return;
+    }
+
+    if (this.refreshAssetKey && !this.refreshAttempted) {
+      this.refreshAttempted = true;
+      this.assetService.refreshAssets().subscribe((assets) => {
+        const value = assets[0]?.[this.refreshAssetKey!];
+        this.resolvedHeroImage = typeof value === 'string' && value ? value : this.fallbackImage;
+      });
+      return;
+    }
+
+    this.resolvedHeroImage = this.fallbackImage;
   }
 
   @HostListener('window:scroll')
@@ -62,7 +91,6 @@ export class PageHeroComponent implements OnInit, OnChanges {
   }
 
   private appendCacheNonce(imageUrl: string, nonce: string): string {
-    const separator = imageUrl.includes('?') ? '&' : '?';
-    return `${imageUrl}${separator}v=${nonce}`;
+    return appendMediaCacheBuster(imageUrl, nonce);
   }
 }

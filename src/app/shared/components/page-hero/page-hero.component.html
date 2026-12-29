@@ -2,7 +2,7 @@
   <div class="hero1-section-area about-bg-area page-hero" [class.page-hero--scrolled]="scrolled">
     <!-- Background image + dark gradient overlay -->
     <div class="hero-bg">
-      <img [src]="heroImage" alt="hero background" class="header-img1 hero-bg-img" />
+      <img [src]="heroImage" alt="hero background" class="header-img1 hero-bg-img" (error)="onImageError()" />
       <div class="hero-bg-overlay"></div>
     </div>
 
