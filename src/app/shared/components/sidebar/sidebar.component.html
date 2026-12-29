@@ -1,0 +1,70 @@
+<div class="details-sidebar">
+  <!-- CLASS INFO (optional, only when classData is provided) -->
+  <div class="sidebar-card" *ngIf="classData">
+    <h4>Class info</h4>
+    <ul>
+      <li><strong>Price:</strong> {{ priceLabel }}</li>
+      <li><strong>Capacity:</strong> {{ classData.capacity }}</li>
+      <!-- <li *ngIf="classData.genre"><strong>Category:</strong> {{ classData.genre }}</li> -->
+    </ul>
+  </div>
+
+  <!-- ACCOUNT / BOOKINGS BLOCK -->
+  <div class="sidebar-card">
+    <!-- Heading changes based on login -->
+    <h4 *ngIf="!isLoggedIn">Need an account?</h4>
+    <h4 *ngIf="isLoggedIn">My account</h4>
+
+    <!-- Text changes based on login -->
+    <p class="small text-muted mb-0" *ngIf="!isLoggedIn">
+      Create a free account to book classes and manage your schedule.
+    </p>
+    <p class="small text-muted mb-0" *ngIf="isLoggedIn">
+      Quickly access your upcoming classes and manage your bookings.
+    </p>
+
+    <div class="sidebar-cta-group">
+      <!-- NOT LOGGED IN -->
+      <ng-container *ngIf="!isLoggedIn">
+        <button
+          type="button"
+          class="btn-primary btn-primary-sm sidebar-btn"
+          (click)="navigateTo('/signup')"
+        >
+          Create account
+        </button>
+
+        <button type="button" class="btn-secondary sidebar-btn" (click)="navigateTo('/login')">
+          Login
+        </button>
+      </ng-container>
+
+      <!-- LOGGED IN -->
+      <ng-container *ngIf="isLoggedIn">
+        <button
+          type="button"
+          class="btn-primary btn-primary-sm sidebar-btn"
+          (click)="navigateTo('/my-bookings')"
+        >
+          My bookings
+        </button>
+
+        <button type="button" class="btn-secondary sidebar-btn" (click)="navigateTo('/profile')">
+          My profile
+        </button>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- HELP BLOCK -->
+  <div class="sidebar-card">
+    <h4>Need help?</h4>
+    <p class="small text-muted mb-0">
+      Not sure if this class is right for you? Our trainers can guide you.
+    </p>
+
+    <button type="button" class="btn-secondary sidebar-btn" (click)="navigateTo('/contact-us')">
+      Contact us
+    </button>
+  </div>
+</div>

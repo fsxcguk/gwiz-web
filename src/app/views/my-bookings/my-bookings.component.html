@@ -1,0 +1,262 @@
+<app-page-hero
+  *ngIf="showHero"
+  title="My bookings"
+  breadcrumbTitle="My bookings"
+  [backgroundImage]="heroImage"
+  refreshAssetKey="personal_bookings_cover"
+></app-page-hero>
+
+<!-- QUICK ACTION BUTTONS (CENTERED) -->
+<div class="quick-actions" *ngIf="showHero">
+  <div class="quick-actions-inner">
+    <button class="qa-btn" routerLink="/profile">My Profile</button>
+    <button class="qa-btn outline" routerLink="/classes">Browse Classes</button>
+  </div>
+</div>
+
+<div class="my-bookings container py-4" [class.compact]="!showHero">
+  <!-- LOADING -->
+  <ng-container *ngIf="loading; else loaded">
+    <div class="loading-state">Loading your bookings…</div>
+  </ng-container>
+
+  <!-- CONTENT -->
+  <ng-template #loaded>
+    <!-- NO BOOKINGS AT ALL -->
+    <p *ngIf="!bookings.length" class="empty-state">
+      You don’t have any bookings yet.
+      <a routerLink="/classes" class="link">Browse classes</a>
+    </p>
+
+    <!-- FILTERS & SORTING -->
+    <div *ngIf="bookings.length" class="filters">
+      <div class="filter-group">
+        <span class="filter-label">When:</span>
+        <button
+          class="filter-pill"
+          [class.active]="timeFilter === 'upcoming'"
+          (click)="setTimeFilter('upcoming')"
+        >
+          Upcoming
+        </button>
+        <button
+          class="filter-pill"
+          [class.active]="timeFilter === 'past'"
+          (click)="setTimeFilter('past')"
+        >
+          Past
+        </button>
+        <button
+          class="filter-pill"
+          [class.active]="timeFilter === 'all'"
+          (click)="setTimeFilter('all')"
+        >
+          All
+        </button>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Status:</span>
+        <button
+          class="filter-pill"
+          [class.active]="statusFilter === 'all'"
+          (click)="setStatusFilter('all')"
+        >
+          All
+        </button>
+        <button
+          class="filter-pill"
+          [class.active]="statusFilter === 'booked'"
+          (click)="setStatusFilter('booked')"
+        >
+          Booked
+        </button>
+        <button
+          class="filter-pill"
+          [class.active]="statusFilter === 'cancelled'"
+          (click)="setStatusFilter('cancelled')"
+        >
+          Cancelled
+        </button>
+        <button
+          class="filter-pill"
+          [class.active]="statusFilter === 'no_show'"
+          (click)="setStatusFilter('no_show')"
+        >
+          No-show
+        </button>
+      </div>
+
+      <div class="sorting">
+        <label>Sort by:</label>
+        <select [(ngModel)]="sortOption" (ngModelChange)="onSortChange()">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="class_name_asc">Class A–Z</option>
+          <option value="class_name_desc">Class Z–A</option>
+          <option value="session_date_asc">Session ↑</option>
+          <option value="session_date_desc">Session ↓</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- GROUPED BOOKINGS -->
+    <div *ngIf="groupedBookings.length" class="bookings-list">
+      <div *ngFor="let group of groupedBookings">
+        <!-- MONTH HEADING -->
+        <h2 class="month-heading">{{ group.monthLabel }}</h2>
+
+        <!-- BOOKINGS IN MONTH -->
+        <article
+          class="booking-card slide-in"
+          *ngFor="let booking of group.bookings; trackBy: trackByBookingId"
+        >
+          <!-- INSTRUCTOR AVATARS -->
+          <div class="instructor-row" *ngIf="getInstructors(booking).length">
+            <img
+              *ngFor="let inst of getInstructors(booking)"
+              class="inst-avatar"
+              [src]="inst.profile_image || 'assets/img/placeholder.jpg'"
+              appFallbackImage="assets/img/placeholder.jpg"
+              [alt]="inst.name"
+            />
+          </div>
+
+          <!-- LEFT: IMAGE + TIME-OF-DAY BAR -->
+          <div class="card-media">
+            <div
+              class="time-of-day-bar"
+              [ngClass]="formatter.getSessionTimeOfDay(booking.class_session)"
+            ></div>
+
+            <img
+              class="class-image"
+              [src]="
+                booking.class_session.fitness_class.cover_image || 'assets/img/placeholder.jpg'
+              "
+              appFallbackImage="assets/img/placeholder.jpg"
+              alt="{{ booking.class_session.fitness_class.name }}"
+            />
+          </div>
+
+          <!-- MIDDLE: MAIN CONTENT -->
+          <div class="booking-main">
+            <div class="title-row">
+              <h3 class="class-name">
+                {{ booking.class_session.fitness_class.name }}
+              </h3>
+
+              <span class="pill" [ngClass]="isUpcoming(booking) ? 'pill-upcoming' : 'pill-past'">
+                {{ isUpcoming(booking) ? 'Upcoming' : 'Past' }}
+              </span>
+            </div>
+
+            <p class="class-genre">
+              {{ booking.class_session.fitness_class.genre }}
+            </p>
+
+            <p class="session-meta">
+              <span class="date">
+                {{ formatter.formatSessionDate(booking.class_session) }}
+              </span>
+              <span class="dot">•</span>
+              <span class="time">
+                {{ formatter.formatSessionTime(booking.class_session) }}
+              </span>
+            </p>
+
+            <p class="created-at">
+              Booked:
+              {{ booking.created_at | date: 'medium' }}
+            </p>
+
+            <a
+              class="view-class-link"
+              [routerLink]="['/classes', booking.class_session.fitness_class.id]"
+            >
+              View class →
+            </a>
+          </div>
+
+          <!-- RIGHT: STATUS CHIPS -->
+          <div class="booking-status">
+            <span class="chip" [ngClass]="'status-' + booking.status">
+              {{ booking.status | titlecase }}
+            </span>
+
+            <span class="chip" [ngClass]="'payment-' + booking.payment_status">
+              {{ booking.payment_status | titlecase }}
+            </span>
+
+            <span class="chip" [ngClass]="'attendance-' + booking.attendance_status">
+              {{ booking.attendance_status | titlecase }}
+            </span>
+            <button
+              *ngIf="canCancel(booking)"
+              type="button"
+              class="cancel-booking-btn"
+              (click)="openCancelModal(booking)"
+              [disabled]="cancellingBookingId === booking.id"
+            >
+              {{ cancellingBookingId === booking.id ? 'Cancelling…' : 'Cancel booking' }}
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- FILTERS RETURN NO RESULTS -->
+    <p *ngIf="bookings.length && !groupedBookings.length" class="empty-state">
+      No bookings match your filters.
+    </p>
+  </ng-template>
+
+  <!-- CANCEL CONFIRMATION MODAL -->
+  <div class="cancel-modal-backdrop" *ngIf="bookingPendingCancel as b" (click)="closeCancelModal()">
+    <div
+      class="cancel-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cancel-modal-title"
+      aria-describedby="cancel-modal-description"
+      (click)="$event.stopPropagation()"
+    >
+      <h3 id="cancel-modal-title">Cancel booking?</h3>
+
+      <p id="cancel-modal-description" class="cancel-modal-text">
+        You’re about to cancel your booking for
+        <strong>{{ b.class_session.fitness_class.name }}</strong>
+        on
+        <strong>{{ formatter.formatSessionDate(b.class_session) }}</strong>
+        at
+        <strong>{{ formatter.formatSessionTime(b.class_session) }}</strong
+        >.
+      </p>
+
+      <p class="cancel-modal-warning">
+        Cancellations are allowed up to 2 hours before the session start time. This action can’t be
+        undone.
+      </p>
+
+      <div class="cancel-modal-actions">
+        <button
+          type="button"
+          class="btn-keep-booking"
+          (click)="closeCancelModal()"
+          [disabled]="isCancelling"
+        >
+          Keep booking
+        </button>
+
+        <button
+          type="button"
+          class="btn-confirm-cancel"
+          (click)="confirmCancelBooking()"
+          [disabled]="isCancelling"
+        >
+          {{ isCancelling ? 'Cancelling…' : 'Yes, cancel booking' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,155 @@
+<!-- PAGE HERO -->
+<app-page-hero
+  [title]="classData?.name || 'Class details'"
+  [breadcrumbTitle]="classData?.name"
+  [backgroundImage]="classData?.cover_image || undefined"
+></app-page-hero>
+
+<!-- MAIN CONTENT -->
+<section class="class-details-body sp8">
+  <div class="container">
+    <div class="row">
+      <!-- LEFT COLUMN: MAIN CLASS INFO -->
+      <div class="col-xl-8 col-lg-8">
+        <div class="details-content-card">
+          <!-- ABOUT THE CLASS -->
+          <div class="section-block">
+            <h2 class="block-title">About this class</h2>
+            <p class="description">
+              {{ classData?.description || 'No description available.' }}
+            </p>
+
+            <!-- CHIPS (genre, capacity, instructors) -->
+            <div class="chip-row mt-3">
+              <span *ngIf="classData?.genre" class="chip chip-primary">
+                {{ classData?.genre | titlecase }}
+              </span>
+
+              <span class="chip chip-outline"> Capacity: {{ classData?.capacity }} </span>
+
+              <span *ngIf="classData?.instructors?.length" class="chip chip-outline">
+                {{ classData?.instructors?.length === 1 ? 'Instructor' : 'Instructors' }}:
+                {{ instructorNames }}
+              </span>
+            </div>
+          </div>
+
+          <!-- UPCOMING SESSIONS -->
+          <div class="section-block session-section">
+            <h2 class="block-title">Upcoming sessions</h2>
+            <div class="membership-alert" *ngIf="membershipBookingMessage">
+              <p>{{ membershipBookingMessage }}</p>
+              <div class="membership-alert-actions">
+                <a class="btn-primary" routerLink="/membership">Activate membership</a>
+                <a
+                  *ngIf="payPerClassFallbackLink"
+                  class="btn-secondary"
+                  [href]="payPerClassFallbackLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Pay per class
+                </a>
+              </div>
+            </div>
+            <div class="session-scroll-wrapper">
+              <app-session-list
+                [sessions]="sessions"
+                [loading]="loadingSessions"
+                [isLoggedIn]="isLoggedIn"
+                [showGuestBooking]="!isLoggedIn"
+                [activeGuestSessionId]="activeGuestSessionId"
+                [(guestName)]="guestName"
+                [(guestEmail)]="guestEmail"
+                [(guestPhone)]="guestPhone"
+                [guestBookingComplete]="guestBookingComplete"
+                [guestCancelToken]="guestCancelToken"
+                [guestBookingId]="guestBookingId"
+                [bookingLoading]="bookingLoading"
+                [fitnessClass]="classData"
+                [paymentLink]="classData?.payment_link"
+                (book)="bookSession($event)"
+                (guestBook)="bookGuestSession($event)"
+                (guestCancel)="cancelGuestBooking()"
+              ></app-session-list>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SIDEBAR -->
+      <div class="col-xl-4 col-lg-4">
+        <app-sidebar [classData]="classData" [isLoggedIn]="isLoggedIn"></app-sidebar>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE BOOKING CTA -->
+<div class="mobile-book-bar" *ngIf="sessions?.length">
+  <button class="btn-primary mobile-book-btn" (click)="scrollToSessions()">
+    View sessions & book
+  </button>
+</div>
+
+<!-- STRIPE PAYMENT MODAL -->
+<div
+  class="payment-modal-backdrop"
+  *ngIf="showPaymentModal && pendingBooking && stripeClientSecret"
+  (click)="closePaymentModal()"
+>
+  <div class="payment-modal" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="payment-modal-header">
+      <h3>Complete your payment</h3>
+      <button type="button" class="modal-close-btn" (click)="closePaymentModal()">✕</button>
+    </div>
+
+    <!-- Body -->
+    <div class="payment-modal-body">
+      <p class="payment-summary">
+        You’re booking:
+        <strong>{{ getPendingClassName() }}</strong>
+        <br />
+        <!-- Safe date/time using ng-container -->
+        <ng-container *ngIf="pendingBooking?.booking?.class_session as cs">
+          On {{ formattersService.formatSessionDate(cs) }} at
+          {{ formattersService.formatSessionTime(cs) }}
+        </ng-container>
+      </p>
+
+      <p class="payment-note">
+        Enter your card details below to confirm your spot. Your seat is reserved while the payment
+        is processed.
+      </p>
+
+      <!-- Stripe Payment Element placeholder -->
+      <div id="payment-element" #paymentElementRef></div>
+
+      <!-- Error message -->
+      <div class="payment-error" *ngIf="paymentError">
+        {{ paymentError }}
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="payment-modal-footer">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="closePaymentModal()"
+        [disabled]="isProcessingPayment"
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="submitPayment()"
+        [disabled]="isProcessingPayment"
+      >
+        {{ isProcessingPayment ? 'Processing…' : 'Pay & Confirm' }}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+.page-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background wrapper */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Background image with subtle zoom + cinematic fade-in */
+.hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08) translateY(6px);
+  opacity: 0;
+  animation: hero-bg-fade 1.1s ease-out forwards;
+}
+
+/* Dark gradient overlay for contrast */
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+  opacity: 0;
+  animation: hero-overlay-fade 1s ease-out forwards;
+  animation-delay: 0.1s;
+}
+
+/* Foreground content (title + breadcrumb) */
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cinematic fade-up for text */
+.hero-heading-area {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-content-fade 0.9s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+/* Optional: still keep small scroll parallax */
+.page-hero--scrolled .hero-heading-area {
+  transform: translateY(-4px);
+}
+
+.page-hero--scrolled .hero-bg-img {
+  transform: scale(1.1) translateY(8px);
+}
+
+/* Keyframes */
+
+@keyframes hero-bg-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.12) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05) translateY(0);
+  }
+}
+
+@keyframes hero-overlay-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-content-fade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 767.98px) {
+  .hero-heading-area h1 {
+    font-size: 26px;
+  }
+}

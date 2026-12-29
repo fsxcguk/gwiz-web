@@ -1,17 +1,15 @@
-import { Component, Input } from "@angular/core";
-import { serviceData } from "../data";
-import { CommonModule } from "@angular/common";
-import { RouterLink } from "@angular/router";
+import { CommonModule } from '@angular/common';
+import { Component, Input } from '@angular/core';
 
 @Component({
-	selector: "app-services",
-	imports: [CommonModule, RouterLink],
-	templateUrl: "./services.component.html",
-	styles: ``,
+  selector: 'app-services',
+  imports: [CommonModule],
+  templateUrl: './services.component.html',
+  styles: ``,
 })
 export class ServicesComponent {
-	// services = serviceData
-	@Input() services: any;
-	@Input() serviceTitle = "";
-	@Input() serviceDescription = "";
+  // services = serviceData
+  @Input() services: any;
+  @Input() serviceTitle = '';
+  @Input() serviceDescription = '';
 }

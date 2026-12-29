@@ -1,0 +1,302 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <!-- LEFT: Hero -->
+    <div class="auth-hero" [style.--auth-hero-bg]="heroBackground">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <h2>Flight School X Chamber Gang</h2>
+        <p>Act like you have been here before.</p>
+
+        <ul>
+          <li>✔ 24/7 access</li>
+          <li>✔ Personal coaching</li>
+          <li>✔ Group classes & HIIT</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT: Panels -->
+    <div class="auth-panel">
+      <!-- Toggle Buttons -->
+      <div class="auth-toggle">
+        <button type="button" [class.active]="isLogin" (click)="switchMode('login')">Login</button>
+
+        <button type="button" [class.active]="!isLogin" (click)="switchMode('signup')">
+          Sign up
+        </button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div *ngIf="isLogin" class="auth-form-container">
+        <h1>Welcome back</h1>
+        <p class="subtitle">Log in to continue your training.</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()">
+          <!-- Email -->
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input
+              id="login-email"
+              type="email"
+              formControlName="email"
+              placeholder="you@ironcore.fit"
+            />
+
+            <div class="error" *ngIf="hasError('login', 'email', 'required')">
+              Email is required.
+            </div>
+            <div class="error" *ngIf="hasError('login', 'email', 'email')">
+              Enter a valid email.
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="login-password">Password</label>
+
+            <div class="password-field">
+              <input
+                id="login-password"
+                [type]="showLoginPassword ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="Your password"
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="showLoginPassword = !showLoginPassword"
+                [attr.aria-pressed]="showLoginPassword"
+              >
+                {{ showLoginPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+
+            <div class="error" *ngIf="hasError('login', 'password', 'required')">
+              Password is required.
+            </div>
+          </div>
+
+          <div class="form-meta">
+            <label class="checkbox">
+              <input type="checkbox" formControlName="rememberMe" />
+              <span>Remember me</span>
+            </label>
+
+            <a class="link-small" [routerLink]="['/forgot-password']">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary" [disabled]="!canLogin">
+            {{ isSubmitting ? 'Signing in…' : 'Sign in' }}
+          </button>
+
+          <button
+            type="button"
+            class="btn-outline"
+            (click)="onGoogleSignIn()"
+            [disabled]="isSubmitting"
+            data-google-signin-btn
+          >
+            <span class="google-icon">G</span>
+            Sign in with Google
+          </button>
+
+          <p class="switch-text">
+            Don’t have an account?
+            <a (click)="switchMode('signup')">Sign up for free</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div *ngIf="!isLogin" class="auth-form-container">
+        <h1>Join the crew</h1>
+        <p class="subtitle">Create your Ironcore account.</p>
+
+        <form [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()">
+          <!-- Name + Surname -->
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="signup-name">Name</label>
+              <input id="signup-name" type="text" formControlName="name" placeholder="John" />
+              <div class="error" *ngIf="hasError('signup', 'name', 'required')">
+                Name is required.
+              </div>
+              <div class="error" *ngIf="hasError('signup', 'name', 'minlength')">
+                Must be at least 2 characters.
+              </div>
+              <div class="error" *ngIf="hasError('signup', 'name', 'pattern')">
+                Cannot contain numbers or special characters.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="signup-surname">Surname</label>
+              <input id="signup-surname" type="text" formControlName="surname" placeholder="Doe" />
+              <div class="error" *ngIf="hasError('signup', 'surname', 'required')">
+                Surname is required.
+              </div>
+              <div class="error" *ngIf="hasError('signup', 'surname', 'minlength')">
+                Must be at least 2 characters.
+              </div>
+              <div class="error" *ngIf="hasError('signup', 'surname', 'pattern')">
+                Cannot contain numbers or special characters.
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input
+              id="signup-email"
+              type="email"
+              formControlName="email"
+              placeholder="you@ironcore.fit"
+            />
+
+            <div class="error" *ngIf="hasError('signup', 'email', 'required')">
+              Email is required.
+            </div>
+            <div class="error" *ngIf="hasError('signup', 'email', 'email')">
+              Enter a valid email.
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="signup-phone">Phone number</label>
+            <input
+              id="signup-phone"
+              type="tel"
+              formControlName="phone_number"
+              placeholder="+441234567890"
+            />
+
+            <div class="error" *ngIf="hasError('signup', 'phone_number', 'required')">
+              Phone number is required.
+            </div>
+
+            <div class="error" *ngIf="hasError('signup', 'phone_number', 'invalidPhone')">
+              Please enter a valid phone number (e.g., +441234567890).
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+
+            <div class="password-field">
+              <input
+                id="signup-password"
+                [type]="showSignupPassword ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="Min 8 chars, upper, lower, number & symbol"
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="showSignupPassword = !showSignupPassword"
+                [attr.aria-pressed]="showSignupPassword"
+              >
+                {{ showSignupPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+
+            <!-- Validation messages -->
+            <div class="error" *ngIf="hasError('signup', 'password', 'required')">
+              Password is required.
+            </div>
+            <div class="error" *ngIf="hasError('signup', 'password', 'minlength')">
+              Password must be at least 8 characters.
+            </div>
+            <div class="error" *ngIf="hasError('signup', 'password', 'passwordStrength')">
+              Use upper & lower case letters, a number and a symbol.
+            </div>
+
+            <!-- Strength meter -->
+            <div
+              class="password-strength"
+              *ngIf="passwordControl?.value && !hasError('signup', 'password', 'required')"
+            >
+              <div class="strength-bars">
+                <span
+                  class="bar"
+                  [class.filled]="
+                    passwordStrengthLevel === 'weak' ||
+                    passwordStrengthLevel === 'medium' ||
+                    passwordStrengthLevel === 'strong'
+                  "
+                ></span>
+                <span
+                  class="bar"
+                  [class.filled]="
+                    passwordStrengthLevel === 'medium' || passwordStrengthLevel === 'strong'
+                  "
+                ></span>
+                <span class="bar" [class.filled]="passwordStrengthLevel === 'strong'"></span>
+              </div>
+              <span class="strength-label" [ngClass]="passwordStrengthLevel">
+                {{ passwordStrengthLabel }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="signup-confirm">Confirm password</label>
+
+            <div class="password-field">
+              <input
+                id="signup-confirm"
+                [type]="showSignupConfirmPassword ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                placeholder="Repeat password"
+              />
+
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="showSignupConfirmPassword = !showSignupConfirmPassword"
+                [attr.aria-pressed]="showSignupConfirmPassword"
+              >
+                {{ showSignupConfirmPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+
+            <div class="error" *ngIf="hasError('signup', 'confirmPassword', 'required')">
+              Please confirm your password.
+            </div>
+
+            <div class="error" *ngIf="signupForm.touched && !passwordsMatch()">
+              Passwords do not match.
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" [disabled]="!canCreateAccount">
+            {{ isSubmitting ? 'Creating account…' : 'Create account' }}
+          </button>
+
+          <button
+            type="button"
+            class="btn-outline"
+            (click)="onGoogleSignUp()"
+            [disabled]="isSubmitting"
+            data-google-signup-btn
+          >
+            <span class="google-icon">G</span>
+            Sign up with Google
+          </button>
+
+          <p class="switch-text">
+            Already training with us?
+            <a (click)="switchMode('login')">Log in</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="google-signin-button" class="google-hidden" aria-hidden="true"></div>

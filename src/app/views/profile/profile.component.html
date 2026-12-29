@@ -1,0 +1,421 @@
+<app-page-hero
+  title="My Chamber"
+  breadcrumbTitle="My Chamber"
+  [backgroundImage]="heroImage"
+  refreshAssetKey="personal_area_cover"
+></app-page-hero>
+
+<div class="chamber container py-4">
+  <div class="tab-bar">
+    <button class="tab-btn" [class.active]="activeTab === 'profile'" (click)="setTab('profile')">
+      Profile
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'bookings'" (click)="setTab('bookings')">
+      My bookings
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'tickets'" (click)="setTab('tickets')">
+      My tickets
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'membership'"
+      (click)="setTab('membership')"
+    >
+      Membership
+    </button>
+  </div>
+
+  <div class="tab-panels">
+    <ng-container [ngSwitch]="activeTab">
+      <ng-container *ngSwitchCase="'profile'">
+        <div class="chamber-card heading2">
+          <h3>Account Details</h3>
+          <p>
+            Keep your personal information up to date so we can customise your training, stay in
+            touch and keep your membership running smoothly.
+          </p>
+
+          <form [formGroup]="profileForm" (ngSubmit)="onSaveProfile()" class="profile-form">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" formControlName="name" />
+
+                  <div class="error" *ngIf="hasError('profile', 'name', 'required')">
+                    Name is required.
+                  </div>
+                  <div class="error" *ngIf="hasError('profile', 'name', 'minlength')">
+                    Must be at least 2 characters.
+                  </div>
+                  <div class="error" *ngIf="hasError('profile', 'name', 'pattern')">
+                    Cannot contain numbers or special characters.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="surname">Surname</label>
+                  <input id="surname" type="text" formControlName="surname" />
+
+                  <div class="error" *ngIf="hasError('profile', 'surname', 'required')">
+                    Surname is required.
+                  </div>
+                  <div class="error" *ngIf="hasError('profile', 'surname', 'minlength')">
+                    Must be at least 2 characters.
+                  </div>
+                  <div class="error" *ngIf="hasError('profile', 'surname', 'pattern')">
+                    Cannot contain numbers or special characters.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" formControlName="email" />
+
+                  <div class="error" *ngIf="hasError('profile', 'email', 'required')">
+                    Email is required.
+                  </div>
+                  <div class="error" *ngIf="hasError('profile', 'email', 'email')">
+                    Enter a valid email.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" type="tel" formControlName="phone_number" />
+
+                  <div class="error" *ngIf="hasError('profile', 'phone_number', 'required')">
+                    Phone number is required.
+                  </div>
+                  <div class="error" *ngIf="hasError('profile', 'phone_number', 'invalidPhone')">
+                    Enter a valid phone number.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-primary"
+              [disabled]="savingProfile || loadingProfile || !hasChanges"
+            >
+              {{ loadingProfile ? 'Loading…' : savingProfile ? 'Saving…' : 'Save changes' }}
+            </button>
+          </form>
+
+          <div class="space32"></div>
+
+          <h3>Security</h3>
+          <p>Update your password to keep your account locked in and secure.</p>
+
+          <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" class="profile-form">
+            <div class="form-group">
+              <label for="old_password">Current password</label>
+              <div class="password-field">
+                <input
+                  id="old_password"
+                  [type]="showOldPassword ? 'text' : 'password'"
+                  formControlName="old_password"
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  (click)="showOldPassword = !showOldPassword"
+                >
+                  {{ showOldPassword ? 'Hide' : 'Show' }}
+                </button>
+              </div>
+              <div class="error" *ngIf="hasError('password', 'old_password', 'required')">
+                Current password is required.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="new_password">New password</label>
+              <div class="password-field">
+                <input
+                  id="new_password"
+                  [type]="showNewPassword ? 'text' : 'password'"
+                  formControlName="new_password"
+                  placeholder="Min 8 chars, upper, lower, number & symbol"
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  (click)="showNewPassword = !showNewPassword"
+                >
+                  {{ showNewPassword ? 'Hide' : 'Show' }}
+                </button>
+              </div>
+              <div
+                class="error"
+                *ngIf="passwordStrengthLevel !== 'strong' && newPasswordControl?.touched"
+              >
+                Your new password must be <strong>strong</strong> to continue.
+              </div>
+              <div class="error" *ngIf="hasError('password', 'new_password', 'required')">
+                New password is required.
+              </div>
+              <div class="error" *ngIf="hasError('password', 'new_password', 'minlength')">
+                Must be at least 8 characters.
+              </div>
+              <div class="error" *ngIf="hasError('password', 'new_password', 'passwordStrength')">
+                Use upper & lower case letters, a number and a symbol.
+              </div>
+
+              <div
+                class="password-strength"
+                *ngIf="
+                  newPasswordControl?.value && !hasError('password', 'new_password', 'required')
+                "
+              >
+                <div class="strength-bars">
+                  <span
+                    class="bar"
+                    [class.filled]="
+                      passwordStrengthLevel === 'weak' ||
+                      passwordStrengthLevel === 'medium' ||
+                      passwordStrengthLevel === 'strong'
+                    "
+                  >
+                  </span>
+                  <span
+                    class="bar"
+                    [class.filled]="
+                      passwordStrengthLevel === 'medium' || passwordStrengthLevel === 'strong'
+                    "
+                  >
+                  </span>
+                  <span class="bar" [class.filled]="passwordStrengthLevel === 'strong'"> </span>
+                </div>
+                <span class="strength-label" [ngClass]="passwordStrengthLevel">
+                  {{ passwordStrengthLabel }}
+                </span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirm_password">Confirm new password</label>
+              <div class="password-field">
+                <input
+                  id="confirm_password"
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  formControlName="confirm_password"
+                  placeholder="Repeat new password"
+                />
+                <button
+                  type="button"
+                  class="toggle-password"
+                  (click)="showConfirmPassword = !showConfirmPassword"
+                >
+                  {{ showConfirmPassword ? 'Hide' : 'Show' }}
+                </button>
+              </div>
+              <div class="error" *ngIf="hasError('password', 'confirm_password', 'required')">
+                Please confirm your new password.
+              </div>
+              <div
+                class="error"
+                *ngIf="passwordForm.get('confirm_password')?.touched && !passwordsMatch()"
+              >
+                Passwords do not match.
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" [disabled]="!canChangePassword">
+              {{ changingPassword ? 'Changing…' : 'Change password' }}
+            </button>
+          </form>
+        </div>
+      </ng-container>
+
+      <ng-container *ngSwitchCase="'bookings'">
+        <div class="chamber-card">
+          <app-my-bookings [showHero]="false"></app-my-bookings>
+        </div>
+      </ng-container>
+
+      <ng-container *ngSwitchCase="'tickets'">
+        <div class="chamber-card">
+          <app-my-tickets [showHero]="false"></app-my-tickets>
+        </div>
+      </ng-container>
+
+      <ng-container *ngSwitchCase="'membership'">
+        <div class="chamber-card membership-card">
+          <h3>My membership</h3>
+          <p class="text-muted">Track your status, credits, expiry date and membership details.</p>
+
+          <div *ngIf="actionMessage" class="action-message">{{ actionMessage }}</div>
+
+          <div class="expiry-banner" *ngIf="showExpiringBanner">
+            <p>
+              Your membership expires in
+              <strong>{{ daysLeft }} {{ daysLeft === 1 ? 'day' : 'days' }}</strong
+              >.
+              Activate now to avoid interruptions.
+            </p>
+            <div class="expiry-banner-actions">
+              <button type="button" class="btn-primary banner-activate-btn" (click)="renewMembership()">
+                Activate now
+              </button>
+              <button type="button" class="banner-close" (click)="dismissExpiryBanner()">Dismiss</button>
+            </div>
+          </div>
+
+          <div *ngIf="membershipLoading" class="membership-loading">
+            <app-loading-api></app-loading-api>
+          </div>
+
+          <div *ngIf="!membershipLoading && membership">
+            <div class="membership-summary">
+              <div>
+                <p class="label">Plan</p>
+                <h4>{{ membership.plan.name }}</h4>
+                <p class="muted">{{ membership.plan.description }}</p>
+              </div>
+              <div class="status-pill" [ngClass]="'status-' + membership.status">
+                {{ membership.status | titlecase }}
+              </div>
+            </div>
+
+            <p class="expiry-copy" *ngIf="membership.expires_at">
+              {{ expiryMessage }} {{ membership.expires_at | date: 'mediumDate' }}
+            </p>
+            <p class="countdown-copy" *ngIf="isMembershipActive && daysLeft !== null">
+              {{ daysLeft }} {{ daysLeft === 1 ? 'day' : 'days' }} left in current cycle.
+            </p>
+
+            <div class="credit-grid">
+              <div class="credit-card">
+                <p class="label">Class credits</p>
+                <p class="value">{{ membership.remaining_class_sessions }}</p>
+              </div>
+              <div class="credit-card">
+                <p class="label">Event credits</p>
+                <p class="value">{{ membership.remaining_events }}</p>
+              </div>
+            </div>
+
+            <div class="dates" *ngIf="membership.starts_at || membership.expires_at || membership.next_reset_at">
+              <p *ngIf="membership.starts_at">
+                Starts: {{ membership.starts_at | date: 'mediumDate' }}
+              </p>
+              <p *ngIf="membership.expires_at">
+                Expires: {{ membership.expires_at | date: 'mediumDate' }}
+              </p>
+              <p *ngIf="membership.next_reset_at">
+                Next reset: {{ membership.next_reset_at | date: 'mediumDate' }}
+              </p>
+            </div>
+
+            <div class="renew-row" *ngIf="membership.status !== 'active'">
+              <button type="button" class="btn-primary" (click)="renewMembership()">
+                Activate membership
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="!membershipLoading && !membership">
+            <p class="empty-state">
+              {{ membershipError || 'No active membership.' }}
+            </p>
+            <button type="button" class="btn-primary" *ngIf="!plansLoading" (click)="renewMembership()">
+              Activate membership
+            </button>
+          </div>
+
+          <div class="space32"></div>
+          <h4>Available plans</h4>
+          <div *ngIf="plansLoading" class="membership-loading">
+            <app-loading-api></app-loading-api>
+          </div>
+          <div class="plans-grid" *ngIf="!plansLoading">
+            <div
+              class="plan-card"
+              *ngFor="let plan of plans"
+              [class.selected]="selectedPlanId === plan.id"
+              (click)="selectPlan(plan.id)"
+            >
+              <div class="plan-header">
+                <div>
+                  <p class="label">Plan</p>
+                  <h5>{{ plan.name }}</h5>
+                  <p class="muted">{{ plan.description }}</p>
+                </div>
+                <div class="price">
+                  {{ plan.price | currency: 'GBP' }}
+                </div>
+              </div>
+
+              <div class="plan-credits">
+                <span>{{ plan.included_class_sessions }} class credits</span>
+                <span>{{ plan.included_events }} event credits</span>
+              </div>
+
+              <div class="plan-actions">
+                <button
+                  class="btn-primary"
+                  [disabled]="pendingPlanId === plan.id"
+                  (click)="$event.stopPropagation(); isMembershipActive && membership?.plan?.id !== plan.id ? changePlan(plan.id) : renewMembership(plan.id)"
+                >
+                  {{
+                    pendingPlanId === plan.id
+                      ? 'Processing…'
+                      : isMembershipActive && membership?.plan?.id === plan.id
+                        ? 'Activate current plan'
+                        : isMembershipActive
+                          ? 'Change plan'
+                          : selectedPlanId === plan.id
+                            ? 'Activate selected plan'
+                            : 'Activate membership'
+                  }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cancel-row" *ngIf="membership">
+            <button type="button" class="btn-secondary cancel-btn" (click)="cancelMembership()">
+              Cancel membership
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+</div>
+
+<!-- MEMBERSHIP PAYMENT MODAL -->
+<div class="payment-modal-backdrop" *ngIf="showPaymentModal" (click)="closePaymentModal()">
+  <div class="payment-modal" (click)="$event.stopPropagation()">
+    <h3>Complete membership payment</h3>
+    <p class="payment-note">
+      Enter your card details to activate this plan. Your membership will appear once payment
+      succeeds.
+    </p>
+
+    <div id="membership-payment-element" class="payment-element"></div>
+
+    <p class="payment-error" *ngIf="paymentError">{{ paymentError }}</p>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" (click)="closePaymentModal()" [disabled]="isProcessingPayment">
+        Cancel
+      </button>
+      <button type="button" class="btn-primary" (click)="submitMembershipPayment()" [disabled]="isProcessingPayment">
+        {{ isProcessingPayment ? 'Processing…' : 'Pay & Activate' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="space32"></div>

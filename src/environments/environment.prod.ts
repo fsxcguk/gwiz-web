@@ -3,8 +3,12 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-	production: true,
-	apiUrl: "https://gwiz-admin-ff2827c872e3.herokuapp.com/api",
+  production: true,
+  apiUrl: 'https://web-production-121ef.up.railway.app/api',
+  stripePublishableKey:
+    'pk_live_51Sb9d7Q1tLsYGMLeuTREzTax8rTRxeQdn0rXyqqhQg5ax4CZUs9Vxm6n7r2PxwKeK95zyTEIbpmHd1AaZ8eM9bvQ002nNJvMMS',
+  buildId: '2026-01-09-1',
+  runtimeConfigEnabled: false,
 };
 /*
  * For easier debugging in development mode, you can import the following file

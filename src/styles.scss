@@ -1,9 +1,99 @@
 /* You can add global styles to this file, and also import other style files */
-@use "bootstrap/scss/bootstrap.scss";
-@use "aos/dist/aos.css";
-@use "@fortawesome/fontawesome-free/css/all.min.css";
-@use "assets/css/plugins/mobile.css";
-@use "slick-carousel/slick/slick.css";
-@use "slick-carousel/slick/slick-theme.css";
+@use 'bootstrap/scss/bootstrap.scss';
+@use 'aos/dist/aos.css';
+@use '@fortawesome/fontawesome-free/css/all.min.css';
+@use 'assets/css/plugins/mobile.css';
+@use 'slick-carousel/slick/slick.css';
+@use 'slick-carousel/slick/slick-theme.css';
 @use 'ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
-@use './assets/scss/main.scss'
+@use './assets/scss/main.scss';
+
+/* ------------------------------------------------------
+   GLOBAL PRIMARY BUTTON (BRAND RED)
+   Reusable everywhere
+------------------------------------------------------- */
+
+:root {
+  --brand-red: #c90f16;
+}
+
+/* Primary brand button */
+.btn-primary {
+  background: var(--brand-red);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 1.8rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(201, 15, 22, 0.35);
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover:not([disabled]) {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px rgba(201, 15, 22, 0.45);
+}
+
+.btn-primary:disabled,
+.btn-primary[disabled] {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Smaller variant */
+.btn-primary-sm {
+  @extend .btn-primary;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 18px rgba(201, 15, 22, 0.25);
+}
+
+/* Outline secondary button */
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--brand-red);
+  color: var(--brand-red);
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn-secondary:hover:not([disabled]) {
+  background: rgba(201, 15, 22, 0.08);
+}
+
+
+.session-scroll-wrapper {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 10px;
+  scroll-behavior: smooth;
+
+  /* optional: nice scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: #c90f16 #f1f1f1;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c90f16;
+    border-radius: 10px;
+  }
+}

@@ -1,14 +1,12 @@
-import type { ServiceType } from "@/types";
-import { Component, Input } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { Component, Input } from '@angular/core';
 
 @Component({
-	selector: "app-service-card",
-	imports: [RouterLink],
-	templateUrl: "./service-card.component.html",
-	styles: ``,
+  selector: 'app-service-card',
+  imports: [],
+  templateUrl: './service-card.component.html',
+  styles: ``,
 })
 export class ServiceCardComponent {
-    @Input() index: any;
-	@Input() service: any;
+  @Input() index: any;
+  @Input() service: any;
 }

@@ -1,0 +1,159 @@
+<section class="staff-page">
+  <div class="ops-toolbar">
+    <div class="page-header">
+      <div>
+        <span class="page-label">Event check-in</span>
+        <h2>Event attendees</h2>
+        <p>Fast door list for scanning arrivals and correcting attendance live.</p>
+      </div>
+
+      <div class="page-meta">
+        <span class="meta-label">eventId</span>
+        <code>{{ eventId }}</code>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-copy">
+        <label class="search-label" for="event-attendee-search">Search attendees</label>
+        <span class="search-hint">Find by email or ticket ID. Clear search to return to the full door list.</span>
+      </div>
+      <div class="search-actions">
+        <input
+          id="event-attendee-search"
+          type="search"
+          class="search-input"
+          [formControl]="searchControl"
+          placeholder="Search by email or ticket ID"
+        />
+        <button type="button" class="refresh-btn" (click)="refreshCurrentView()" [disabled]="isLoading">
+          {{ isLoading ? 'Refreshing…' : 'Refresh' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">Show</span>
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="activeFilter === 'eligible'"
+        (click)="setFilter('eligible')"
+      >
+        Eligible
+      </button>
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="activeFilter === 'all'"
+        (click)="setFilter('all')"
+      >
+        All
+      </button>
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="activeFilter === 'checked_in'"
+        (click)="setFilter('checked_in')"
+      >
+        Checked in
+      </button>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <span class="meta-label">Visible total</span>
+        <strong>{{ visibleTotalCount }}</strong>
+      </div>
+      <div class="summary-card">
+        <span class="meta-label">Checked in</span>
+        <strong>{{ checkedInCount }}</strong>
+      </div>
+      <div class="summary-card">
+        <span class="meta-label">Remaining</span>
+        <strong>{{ remainingCount }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="state-card" *ngIf="isLoading">{{ loadingCopy }}</div>
+
+  <div class="state-card error" *ngIf="!isLoading && errorMessage">
+    <strong>{{ errorTitle }}</strong>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div class="state-card" *ngIf="!isLoading && !errorMessage && !hasRows">{{ emptyCopy }}</div>
+
+  <div class="attendee-panel" *ngIf="!isLoading && !errorMessage && hasRows">
+    <div class="panel-header">
+      <div>
+        <span class="meta-label">{{ filterSummary }}</span>
+        <strong>{{ resultCount }}</strong>
+      </div>
+      <div>
+        <span class="meta-label">Page</span>
+        <strong>{{ currentPage }} / {{ totalPages }}</strong>
+      </div>
+    </div>
+
+    <div class="attendee-table-wrap">
+      <table class="attendee-table">
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Check-in</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let attendee of filteredAttendees; trackBy: trackById">
+            <td data-label="Email">{{ attendee.user_email || 'Unknown' }}</td>
+            <td data-label="Status">{{ attendee.status }}</td>
+            <td data-label="Payment">{{ attendee.payment_status }}</td>
+            <td data-label="Check-in">
+              <span class="state-pill" [ngClass]="checkInStateClass(attendee)">
+                {{ checkInStateLabel(attendee) }}
+              </span>
+            </td>
+            <td data-label="Action">
+              <button
+                type="button"
+                class="action-btn"
+                [class.undo]="isCheckedIn(attendee)"
+                [class.unavailable]="!isCheckedIn(attendee) && !canCheckIn(attendee)"
+                [disabled]="isActionDisabled(attendee)"
+                (click)="toggleCheckIn(attendee)"
+              >
+                {{ rowActionLabel(attendee) }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination-row">
+      <button
+        type="button"
+        class="pager-btn"
+        (click)="loadPage(currentPage - 1)"
+        [disabled]="!hasPreviousPage"
+      >
+        Previous
+      </button>
+      <button
+        type="button"
+        class="pager-btn"
+        (click)="loadPage(currentPage + 1)"
+        [disabled]="!hasNextPage"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+
+  <a class="back-link" routerLink="/staff">Back to staff dashboard</a>
+</section>

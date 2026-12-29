@@ -1,0 +1,35 @@
+<div class="staff-shell" [class.compact-flow]="isCompactFlowRoute">
+  <header class="staff-header">
+    <div class="header-copy">
+      <span class="staff-kicker">Staff portal</span>
+      <h1>Attendance</h1>
+      <p>Protected staff area for event and class check-in workflows.</p>
+    </div>
+
+    <div class="header-actions" *ngIf="currentUser as user">
+      <div class="staff-user">
+        <span class="meta-label">Signed in as</span>
+        <strong>{{ user.name }} {{ user.surname }}</strong>
+        <span class="user-email">{{ user.email }}</span>
+      </div>
+
+      <button type="button" class="signout-btn" (click)="signOut()">Sign out</button>
+    </div>
+  </header>
+
+  <nav class="staff-nav">
+    <a routerLink="/staff" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Overview
+    </a>
+    <a [routerLink]="eventCheckInLink" routerLinkActive="active">Event check-in</a>
+    <a [routerLink]="sessionAttendanceLink" routerLinkActive="active">
+      Session attendance
+    </a>
+    <a routerLink="/staff/check-in/token" routerLinkActive="active">Token check-in</a>
+    <a routerLink="/staff/check-in/scan" routerLinkActive="active">Scan check-in</a>
+  </nav>
+
+  <main class="staff-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

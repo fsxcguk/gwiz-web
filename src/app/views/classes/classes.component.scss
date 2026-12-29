@@ -1,0 +1,501 @@
+/* --------------------------------------------------------
+   PAGE HEADER
+--------------------------------------------------------- */
+
+.classes-header {
+  margin-bottom: 40px;
+
+  .classes-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .classes-subtitle {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+  }
+}
+
+/* --------------------------------------------------------
+   SCROLLABLE CLASSES CONTAINER
+--------------------------------------------------------- */
+
+.classes-scroll-container {
+  position: relative;
+  max-height: calc(100vh - 260px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Pretty scrollbar */
+.classes-scroll-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.classes-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.classes-scroll-container::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.classes-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.classes-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+
+/* gradient fade overlay at bottom */
+.classes-scroll-fade {
+  pointer-events: none;
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+}
+
+/* --------------------------------------------------------
+   CLASSES LIST + CARDS
+--------------------------------------------------------- */
+
+.classes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 24px;
+}
+
+.class-card {
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    box-shadow 0.18s ease,
+    transform 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.class-card-inner {
+  padding: 18px 22px;
+}
+
+.class-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.class-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* Keep buttons looking like buttons */
+.class-card button {
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------
+   LEFT SIDE (thumb + text)
+--------------------------------------------------------- */
+
+.class-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+}
+
+.class-thumb {
+  width: 90px;
+  height: 90px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #f3f4f6;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.class-body {
+  flex: 1;
+}
+
+.class-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Chips under title */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.chip-primary {
+  background: rgba(59, 130, 246, 0.1);
+  color: #1d4ed8;
+  font-weight: 500;
+}
+
+.chip-outline {
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  color: #4b5563;
+}
+
+.class-description {
+  margin: 0;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+/* --------------------------------------------------------
+   DESKTOP RIGHT SIDE (meta + CTA)
+--------------------------------------------------------- */
+
+.class-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.class-right.no-session {
+  align-items: flex-start;
+}
+
+.right-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.meta-block {
+  text-align: right;
+}
+
+.meta-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+}
+
+.meta-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+}
+
+.meta-value.price {
+  font-size: 17px;
+}
+
+.meta-sub {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* desktop book button */
+.class-book-btn {
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------------
+   MOBILE META + BUTTON (hidden by default)
+--------------------------------------------------------- */
+
+.class-meta-mobile {
+  display: none;
+  margin-top: 10px;
+  border-top: 1px solid #f3f4f6;
+  padding-top: 10px;
+}
+
+.class-meta-row-mobile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 10px;
+}
+
+.meta-item-mobile {
+  min-width: 150px;
+}
+
+.meta-item-mobile .meta-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.meta-item-mobile .meta-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #111827;
+  display: block;
+}
+
+.meta-item-mobile .meta-sub {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* mobile book button */
+.class-book-btn-mobile {
+  width: 100%;
+}
+
+/* --------------------------------------------------------
+   INFINITE SCROLL LOADING ROW
+--------------------------------------------------------- */
+
+.classes-loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 0 4px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #e5e7eb;
+  border-top-color: var(--brand-red);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------
+   EMPTY STATE
+--------------------------------------------------------- */
+
+.classes-empty {
+  margin-top: 12px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------
+   SIDEBAR – polished cards
+--------------------------------------------------------- */
+
+.service-sidebar {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-widget {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 22px 22px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* subtle lift on hover */
+.sidebar-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12);
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* header with icon badge */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sidebar-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201, 15, 22, 0.08);
+  color: var(--brand-red);
+  font-size: 16px;
+}
+
+.widget-title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* list styling with red bullets */
+.sidebar-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.sidebar-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.sidebar-list li + li {
+  margin-top: 4px;
+}
+
+.sidebar-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand-red);
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------
+   SIDEBAR BUTTONS – same size, aligned
+--------------------------------------------------------- */
+
+.sidebar-cta-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.sidebar-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.btn-secondary.sidebar-btn {
+  border-width: 2px;
+  line-height: 1 !important;
+}
+
+.help-section .sidebar-btn {
+  margin-top: 12px;
+}
+
+/* --------------------------------------------------------
+   RESPONSIVE
+--------------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+  .classes-scroll-container {
+    max-height: calc(100vh - 200px);
+  }
+
+  .service-sidebar {
+    position: static;
+    margin-top: 30px;
+  }
+}
+
+/* Phone-specific layout */
+@media (max-width: 767.98px) {
+  .class-main-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .class-card-inner {
+    padding: 16px 16px 14px;
+  }
+
+  .class-left {
+    width: 100%;
+  }
+
+  .class-description {
+    margin-bottom: 6px;
+  }
+
+  /* Hide desktop right side on phones */
+  .class-right {
+    display: none;
+  }
+
+  /* Show mobile meta section */
+  .class-meta-mobile {
+    display: block;
+  }
+
+  .class-book-btn-mobile {
+    width: 90%; /* slightly inset looks nicer */
+    margin: 12px auto 0; /* center horizontally + top spacing */
+    display: block;
+    text-align: center;
+  }
+}

@@ -1,0 +1,218 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at top left, rgba(201, 15, 22, 0.16), transparent 34%),
+    linear-gradient(180deg, #020617 0%, #111827 100%);
+  color: #f8fafc;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.staff-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: calc(100dvh - 4rem);
+}
+
+.staff-header,
+.staff-nav,
+.staff-content {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 1.25rem;
+  background: rgba(2, 6, 23, 0.82);
+  box-shadow: 0 28px 70px rgba(2, 6, 23, 0.35);
+}
+
+.staff-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.staff-kicker,
+.meta-label {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+}
+
+.staff-kicker {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(201, 15, 22, 0.14);
+  color: #fca5a5;
+  font-weight: 700;
+}
+
+.header-copy h1 {
+  margin: 0.7rem 0 0.35rem;
+  font-size: 2rem;
+}
+
+.header-copy p,
+.user-email {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.staff-user {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  color: #94a3b8;
+}
+
+.signout-btn {
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  background: transparent;
+  color: #f8fafc;
+  padding: 0.7rem 1rem;
+  min-height: 2.8rem;
+  cursor: pointer;
+}
+
+.staff-nav {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.75rem;
+}
+
+.staff-nav a {
+  border-radius: 999px;
+  padding: 0.65rem 0.95rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  min-height: 2.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.staff-nav a.active {
+  background: rgba(201, 15, 22, 0.18);
+  color: #fff;
+}
+
+.staff-content {
+  margin-top: 1rem;
+  padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  :host {
+    padding: 0.8rem;
+  }
+
+  .staff-shell {
+    min-height: calc(100dvh - 1.6rem);
+  }
+
+  .staff-header {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1rem;
+  }
+
+  .staff-shell.compact-flow .staff-header {
+    gap: 0.65rem;
+    padding: 0.8rem;
+  }
+
+  .header-copy h1 {
+    margin: 0.4rem 0 0.2rem;
+    font-size: 1.55rem;
+  }
+
+  .staff-shell.compact-flow .header-copy h1 {
+    font-size: 1.35rem;
+  }
+
+  .header-copy p {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .staff-shell.compact-flow .header-copy p {
+    display: none;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .staff-shell.compact-flow .header-actions {
+    gap: 0.6rem;
+  }
+
+  .staff-user {
+    gap: 0.1rem;
+  }
+
+  .staff-user strong {
+    font-size: 0.95rem;
+  }
+
+  .user-email {
+    font-size: 0.82rem;
+  }
+
+  .signout-btn {
+    padding: 0.55rem 0.85rem;
+    min-height: 2.55rem;
+    font-size: 0.9rem;
+  }
+
+  .staff-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    padding: 0.6rem;
+  }
+
+  .staff-nav a {
+    flex: 1 1 calc(50% - 0.3rem);
+    min-height: 2.45rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  .staff-shell.compact-flow .staff-nav {
+    gap: 0.35rem;
+    padding: 0.45rem;
+  }
+
+  .staff-shell.compact-flow .staff-nav a {
+    min-height: 2.25rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .staff-content {
+    margin-top: 0.75rem;
+    padding: 0.9rem;
+  }
+
+  .staff-shell.compact-flow .staff-content {
+    margin-top: 0.6rem;
+    padding: 0.75rem;
+  }
+}

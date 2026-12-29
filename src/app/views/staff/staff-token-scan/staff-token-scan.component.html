@@ -1,0 +1,73 @@
+<section class="staff-page">
+  <div class="page-header">
+    <div>
+      <span class="page-label">QR check-in</span>
+      <h2>Scan token</h2>
+      <p>Point the camera at a QR code containing either a raw token or a check-in URL.</p>
+    </div>
+  </div>
+
+  <div class="scanner-card">
+    <div class="scanner-shell">
+      <div [id]="scannerRegionId" class="scanner-region"></div>
+      <div class="scan-overlay" aria-hidden="true">
+        <div class="scan-window"></div>
+      </div>
+    </div>
+
+    <div class="scanner-meta">
+      <span class="meta-pill" [class.ready]="isScannerReady && !isSubmitting">
+        {{ isSubmitting ? 'Processing scan…' : isScannerReady ? 'Camera ready' : 'Starting camera…' }}
+      </span>
+
+      <button type="button" class="restart-btn" (click)="restartScanner()" [disabled]="isSubmitting">
+        Restart scanner
+      </button>
+    </div>
+
+    <div class="ready-hint" *ngIf="readyHintVisible">Ready for next scan</div>
+  </div>
+
+  <div
+    #resultCard
+    class="result-card"
+    [ngClass]="[
+      resultCardClass,
+      flashState === 'success'
+        ? 'flash-success'
+        : flashState === 'already_checked_in'
+          ? 'flash-already'
+          : flashState === 'error'
+            ? 'flash-error'
+            : ''
+    ]"
+    *ngIf="resultState"
+  >
+    <div class="result-header">
+      <span class="result-kicker">Scanner result</span>
+      <h3>{{ resultTitle }}</h3>
+    </div>
+
+    <div class="result-inline-meta">
+      <span class="result-inline-chip" *ngIf="lastResult as result">
+        <span class="meta-label">Name</span>
+        <strong>{{ result.display_name }}</strong>
+      </span>
+      <span class="result-inline-chip">
+        <span class="meta-label">Status</span>
+        <strong>{{ resultStatusLabel }}</strong>
+      </span>
+      <span class="result-inline-chip" *ngIf="lastResult as result">
+        <span class="meta-label">Kind</span>
+        <strong>{{ result.kind }}</strong>
+      </span>
+      <span class="result-inline-chip" *ngIf="lastResult as result">
+        <span class="meta-label">Checked in</span>
+        <strong>{{ result.checked_in_at | date: 'mediumTime' }}</strong>
+      </span>
+    </div>
+
+    <p class="result-detail" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="result-detail" *ngIf="warningMessage">{{ warningMessage }}</p>
+  </div>
+</section>

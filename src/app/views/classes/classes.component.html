@@ -1,0 +1,139 @@
+<app-page-hero title="Our Classes" [backgroundImage]="heroImage" refreshAssetKey="main_classes_cover"></app-page-hero>
+
+<div class="service-leftside-area sp8">
+  <div class="container">
+    <div class="row">
+      <!-- LEFT: class list -->
+      <div class="col-xl-8 col-lg-8">
+        <div class="service-details-content">
+          <div class="classes-header">
+            <h2 class="classes-title">Find your next class</h2>
+            <p class="classes-subtitle">
+              Browse all available classes and see the next upcoming session in the next 30 days.
+            </p>
+          </div>
+
+          <!-- loader -->
+          <div *ngIf="loadingClasses" class="mb-30">
+            <app-loading-api></app-loading-api>
+          </div>
+
+          <!-- scrollable classes container -->
+          <div class="session-scroll-wrapper" *ngIf="!loadingClasses">
+            <div *ngIf="classes.length" class="classes-list">
+              <!-- CLASS CARD -->
+              <app-class-card
+                *ngFor="let cls of classes; trackBy: trackByClassId"
+                [cls]="cls"
+                [placeholderImage]="placeholderImage"
+                (openDetails)="openClassDetails($event)"
+              ></app-class-card>
+
+              <!-- END CLASS CARD -->
+
+              <!-- OPTIONAL LOADING MORE -->
+              <div class="classes-loading-more" *ngIf="loadingMoreClasses">
+                <span class="loading-spinner"></span>
+                <span>Loading more classes…</span>
+              </div>
+            </div>
+
+            <!-- empty state -->
+            <div *ngIf="!classes.length" class="classes-empty">
+              <p>No fitness classes available yet. Please check back soon.</p>
+            </div>
+
+            <!-- fade -->
+            <div class="classes-scroll-fade"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR (unchanged) -->
+      <div class="col-xl-4 col-lg-4">
+        <div class="service-sidebar">
+          <!-- How booking works -->
+          <div class="sidebar-widget">
+            <div class="sidebar-header">
+              <div class="sidebar-icon"><i class="far fa-check-circle"></i></div>
+              <h4 class="widget-title">How booking works</h4>
+            </div>
+            <ul class="list-unstyled sidebar-list">
+              <li>Choose a class that fits your goals.</li>
+              <li>Check the next available session.</li>
+              <li>View full details inside the class page.</li>
+              <li>Book your spot instantly.</li>
+            </ul>
+          </div>
+
+          <!-- ACCOUNT -->
+          <div class="sidebar-widget">
+            <div class="sidebar-header">
+              <div class="sidebar-icon"><i class="far fa-user"></i></div>
+              <h4 class="widget-title">Need an account?</h4>
+            </div>
+            <p class="small text-muted mb-0">
+              Create a free account to book classes and manage your schedule.
+            </p>
+
+            <div class="sidebar-cta-group">
+              <button
+                *ngIf="!isLoggedIn"
+                type="button"
+                class="btn-primary btn-primary-sm sidebar-btn"
+                (click)="navigateTo('/signup')"
+              >
+                Create account
+              </button>
+
+              <button
+                *ngIf="!isLoggedIn"
+                type="button"
+                class="btn-secondary sidebar-btn"
+                (click)="navigateTo('/login')"
+              >
+                Login
+              </button>
+
+              <ng-container *ngIf="isLoggedIn">
+                <button
+                  type="button"
+                  class="btn-primary btn-primary-sm sidebar-btn"
+                  (click)="navigateTo('/profile')"
+                >
+                  Go to my profile
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-secondary sidebar-btn"
+                  (click)="navigateTo('/my-bookings')"
+                >
+                  View my bookings
+                </button>
+              </ng-container>
+            </div>
+          </div>
+
+          <!-- HELP -->
+          <div class="sidebar-widget help-section">
+            <div class="sidebar-header">
+              <div class="sidebar-icon"><i class="far fa-life-ring"></i></div>
+              <h4 class="widget-title">Need help?</h4>
+            </div>
+            <p class="small text-muted mb-0">
+              Not sure which class to choose? Our team can help guide you.
+            </p>
+            <button
+              type="button"
+              class="btn-secondary sidebar-btn"
+              (click)="navigateTo('/contact-us')"
+            >
+              Contact us
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

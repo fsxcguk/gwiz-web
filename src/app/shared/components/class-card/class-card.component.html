@@ -1,0 +1,135 @@
+<div class="class-card" (click)="onCardClick($event)">
+  <div class="class-card-inner">
+    <div class="class-main-row">
+      <!-- LEFT: IMAGE -->
+      <div class="class-thumb">
+        <img
+          [src]="cls.cover_image || placeholderImage"
+          [alt]="cls.name"
+          (error)="onImageError($event)"
+        />
+      </div>
+
+      <div class="class-body">
+        <h3 class="class-name">
+          {{ cls.name }}
+          <span *ngIf="isNewClass" class="badge-new">New</span>
+        </h3>
+
+        <div class="class-subtitle" *ngIf="hasNextSession">Next: {{ compactNextSessionLabel }}</div>
+
+        <!-- CHIPS -->
+        <div class="chip-row">
+          <span *ngIf="cls.genre" class="chip chip-primary">
+            {{ cls.genre | titlecase }}
+          </span>
+
+          <span class="chip chip-outline"> Capacity: {{ cls.capacity }} </span>
+
+          <span *ngIf="instructorNames" class="chip chip-outline">
+            Instructors: {{ instructorNames }}
+          </span>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <p class="class-description">
+          {{ cls.description || 'No description available.' }}
+        </p>
+
+        <!-- MOBILE META (next session, availability, button) -->
+        <div class="class-meta-mobile">
+          <ng-container *ngIf="hasNextSession; else noMobileSession">
+            <div class="class-meta-row-mobile">
+              <div class="meta-item-mobile">
+                <span class="meta-label">Next session</span>
+                <span class="meta-value">
+                  {{ compactNextSessionLabel }}
+                </span>
+              </div>
+
+              <div class="meta-item-mobile">
+                <span class="meta-label">Availability</span>
+                <span
+                  class="spaces-pill"
+                  [ngClass]="{
+                    'spaces-pill-full': isNextSessionFull(),
+                    'spaces-pill-normal': !isNextSessionFull() && hasNextSession,
+                  }"
+                >
+                  {{ nextSessionSpacesLabel() }}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn-primary btn-primary-sm class-book-btn-mobile"
+              (click)="onViewDetails($event)"
+            >
+              View details
+            </button>
+          </ng-container>
+
+          <ng-template #noMobileSession>
+            <div class="class-meta-row-mobile">
+              <div class="meta-item-mobile">
+                <span class="meta-label">Next session</span>
+                <span class="meta-value">No upcoming sessions</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn-primary btn-primary-sm class-book-btn-mobile"
+              (click)="onViewDetails($event)"
+            >
+              View details
+            </button>
+          </ng-template>
+        </div>
+      </div>
+
+      <!-- RIGHT: DESKTOP META -->
+      <div class="class-right d-none d-md-flex">
+        <!-- NEXT SESSION DATE/TIME (COMPACT) -->
+        <div class="meta-block" *ngIf="hasNextSession; else noDesktopSession">
+          <div class="meta-label">Next session</div>
+          <div class="meta-value">
+            {{ compactNextSessionLabel }}
+          </div>
+        </div>
+
+        <ng-template #noDesktopSession>
+          <div class="meta-block">
+            <div class="meta-label">Next session</div>
+            <div class="meta-value">No upcoming sessions</div>
+          </div>
+        </ng-template>
+
+        <!-- AVAILABILITY PILL -->
+        <div class="meta-block">
+          <div class="meta-label">Availability</div>
+          <div
+            class="meta-value spaces-pill"
+            [ngClass]="{
+              'spaces-pill-full': isNextSessionFull(),
+              'spaces-pill-normal': hasNextSession && !isNextSessionFull(),
+              'spaces-pill-empty': !hasNextSession,
+            }"
+          >
+            {{ nextSessionSpacesLabel() }}
+          </div>
+        </div>
+
+        <!-- VIEW DETAILS BUTTON (DESKTOP) -->
+        <button
+          type="button"
+          class="btn-primary btn-primary-sm class-book-btn"
+          (click)="onViewDetails($event)"
+        >
+          View details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
