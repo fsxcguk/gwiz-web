@@ -1,4 +1,4 @@
-<app-page-hero *ngIf="showHero" title="My tickets" breadcrumbTitle="My tickets" [backgroundImage]="heroImage"></app-page-hero>
+<app-page-hero *ngIf="showHero" title="My tickets" breadcrumbTitle="My tickets" [backgroundImage]="heroImage" refreshAssetKey="personal_tickets_cover"></app-page-hero>
 
 <div class="my-tickets container py-4" [class.compact]="!showHero">
   <div *ngIf="loading" class="loading-state">

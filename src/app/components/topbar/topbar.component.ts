@@ -7,6 +7,7 @@ import { environment } from '@/environments/environment';
 import { StickyScrollDirective } from '@core/directives/sticky-scroll.directive';
 import { ApiService } from '@core/services/api.service';
 import { AuthService } from '@core/services/auth.service';
+import { appendMediaCacheBuster } from '@core/utils/media-url.utils';
 
 import { MobileMenuComponent } from '../mobile-menu/mobile-menu.component';
 
@@ -65,9 +66,7 @@ export class TopbarComponent implements OnInit {
   }
 
   private appendCacheBuster(url: string): string {
-    if (!url) return url;
-    const joiner = url.includes('?') ? '&' : '?';
-    return `${url}${joiner}v=${environment.buildId}`;
+    return appendMediaCacheBuster(url, environment.buildId);
   }
 
   get isLoggedIn(): boolean {
