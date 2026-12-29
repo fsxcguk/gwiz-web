@@ -10,7 +10,7 @@
           <div class="header-elements">
             <div class="site-logo">
               <a routerLink="/home">
-                <img [src]="logoImg" alt="Logo" />
+                <img [src]="logoImg" alt="Logo" (error)="onLogoError()" />
               </a>
             </div>
 

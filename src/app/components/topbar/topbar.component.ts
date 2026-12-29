@@ -25,6 +25,8 @@ import { MobileMenuComponent } from '../mobile-menu/mobile-menu.component';
   styleUrls: ['./topbar.component.scss'],
 })
 export class TopbarComponent implements OnInit {
+  readonly localLogoFallback = 'assets/img/logo/nobglogo/small_image_transparent.png';
+
   isActive = false;
 
   @Input() headerClass!: string;
@@ -35,8 +37,9 @@ export class TopbarComponent implements OnInit {
   @Input() logo!: string;
   @Input() isAlert?: boolean;
 
-  logoImg: any;
-  mobileLogoImg: any;
+  logoImg = this.localLogoFallback;
+  mobileLogoImg = this.localLogoFallback;
+  private logoFallbackApplied = false;
   message: string | null = '';
   showLoader = false;
   showNotification = false;
@@ -50,19 +53,29 @@ export class TopbarComponent implements OnInit {
       (data) => {
         if (data && data.status === 'success') {
           const result = data.result[0];
-          this.logoImg = this.appendCacheBuster(result.logo);
-          this.mobileLogoImg = this.appendCacheBuster(result.logo);
+          this.setLogo(result?.logo);
         } else {
-          const fallback = 'assets/img/logo/nobglogo/small_image_transparent.png';
-          this.logoImg = this.appendCacheBuster(fallback);
-          this.mobileLogoImg = this.appendCacheBuster(fallback);
+          this.setLogo(this.localLogoFallback);
         }
       },
-      (error) => {
-        console.log(error);
-        // this.displayError(error);
-      }
+      () => this.setLogo(this.localLogoFallback)
     );
+  }
+
+  onLogoError(): void {
+    if (this.logoFallbackApplied) {
+      return;
+    }
+
+    this.logoFallbackApplied = true;
+    this.setLogo(this.localLogoFallback);
+  }
+
+  private setLogo(url: unknown): void {
+    const nextLogo = typeof url === 'string' && url.trim() ? url : this.localLogoFallback;
+    const resolvedLogo = this.appendCacheBuster(nextLogo);
+    this.logoImg = resolvedLogo;
+    this.mobileLogoImg = resolvedLogo;
   }
 
   private appendCacheBuster(url: string): string {

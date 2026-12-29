@@ -7,8 +7,9 @@
         <div class="mobile-logo">
           <a routerLink="/home">
             <img
-              [src]="mobileLogo"
+              [src]="resolvedMobileLogo"
               alt="logo"
+              (error)="onLogoError()"
             />
           </a>
         </div>
@@ -29,7 +30,7 @@
 >
   <div class="logosicon-area">
     <div class="logos">
-      <img [src]="mobileLogo" alt="logo" />
+      <img [src]="resolvedMobileLogo" alt="logo" (error)="onLogoError()" />
     </div>
     <div class="menu-close" (click)="closeMenu()">
       <i class="fa-solid fa-xmark"></i>
