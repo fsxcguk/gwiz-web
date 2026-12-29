@@ -21,6 +21,8 @@ interface MenuItem {
   styleUrls: ['./mobile-menu.component.scss'],
 })
 export class MobileMenuComponent {
+  readonly localLogoFallback = 'assets/img/logo/nobglogo/small_image_transparent.png';
+
   isMenuOpen = false;
 
   @Input() mobileHeaderClass!: string;
@@ -40,6 +42,7 @@ export class MobileMenuComponent {
   showLoader = false;
   showNotification = false;
   message = '';
+  private logoFallbackApplied = false;
 
   constructor(
     private service: ApiService,
@@ -67,6 +70,16 @@ export class MobileMenuComponent {
 
   get isLoggedIn(): boolean {
     return this.authService.isLoggedIn();
+  }
+
+  get resolvedMobileLogo(): string {
+    return this.logoFallbackApplied || !this.mobileLogo
+      ? this.localLogoFallback
+      : this.mobileLogo;
+  }
+
+  onLogoError(): void {
+    this.logoFallbackApplied = true;
   }
 
   logout(): void {
